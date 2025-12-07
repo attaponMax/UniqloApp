@@ -19,7 +19,7 @@ class RecipeApp extends StatelessWidget {
         ) ,
         
       ),
-      home: const MyHomePage(title: 'Recipe Calculator'),
+      home: const MyHomePage(title: 'Uniqlo Shoping'),
     );
   }
 }
@@ -42,24 +42,42 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
       ),
       body: SafeArea(child: Container(
-        child: ListView.builder(
-          itemCount: Recipe.samples.length, 
-          itemBuilder: (BuildContext context, int index) { 
-            return buildRecipeCard(Recipe.samples[index]);
-           },
-        ),
+        child: GridView.builder(
+                padding: const EdgeInsets.all(10),
+                itemCount: Recipe.samples.length,
+                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 200,   // กว้างสูงสุดต่อ 1 item ถ้าจอใหญ่ก็มีหลายคอลัมน์
+                  childAspectRatio: 0.75,    // อัตราส่วนความกว้าง/สูง ปรับตามรูปคุณ
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                ),
+                itemBuilder: (BuildContext context, int index) {
+                  return buildRecipeCard(Recipe.samples[index]);
+                },
+              )
       ))
     );
   }
 Widget buildRecipeCard(Recipe recipe){
-    return Card(
-      child: Column(
-        children: <Widget>[
-          Image(image: AssetImage(recipe.imgUrl)),
-          Text(recipe.imgTital),
-        ],
-      ),
-    );
-  }
+  return Card(
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      children: [
+        Expanded(
+          child: Image.asset(
+            recipe.imgUrl,
+            fit: BoxFit.cover,
+            width: double.infinity,
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text(recipe.imgTital),
+        ),
+      ],
+    ),
+  );
+}
+
 }
 
