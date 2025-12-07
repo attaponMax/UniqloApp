@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:receipes/model/recipe.dart';
+import 'package:receipes/model/catalog.dart';
 
 void main() {
-  runApp(const RecipeApp());
+  runApp(const UniqloApp());
 }
 
-class RecipeApp extends StatelessWidget {
-  const RecipeApp({super.key});
+class UniqloApp extends StatelessWidget {
+  const UniqloApp({super.key});
 
   // This widget is the root of your application.
   @override
@@ -44,7 +44,7 @@ class _MyHomePageState extends State<MyHomePage> {
       body: SafeArea(child: Container(
         child: GridView.builder(
                 padding: const EdgeInsets.all(10),
-                itemCount: Recipe.samples.length,
+                itemCount: Catalog.samples.length,
                 gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                   maxCrossAxisExtent: 200,   // กว้างสูงสุดต่อ 1 item ถ้าจอใหญ่ก็มีหลายคอลัมน์
                   childAspectRatio: 0.75,    // อัตราส่วนความกว้าง/สูง ปรับตามรูปคุณ
@@ -52,13 +52,13 @@ class _MyHomePageState extends State<MyHomePage> {
                   mainAxisSpacing: 10,
                 ),
                 itemBuilder: (BuildContext context, int index) {
-                  return buildRecipeCard(Recipe.samples[index]);
+                  return buildRecipeCard(Catalog.samples[index]);
                 },
               )
       ))
     );
   }
-Widget buildRecipeCard(Recipe recipe){
+Widget buildRecipeCard(Catalog recipe){
   return Card(
     clipBehavior: Clip.antiAlias,
     child: Column(
