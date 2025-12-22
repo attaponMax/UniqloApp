@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:receipes/model/catalog.dart';
+import 'package:receipes/Product_detail.dart';
+import 'package:receipes/model/product.dart';
 
 void main() {
   runApp(const UniqloApp());
@@ -41,43 +42,58 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Colors.blue,
         title: Text(widget.title),
       ),
-      body: SafeArea(child: Container(
-        child: GridView.builder(
-                padding: const EdgeInsets.all(10),
-                itemCount: Catalog.samples.length,
-                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                  maxCrossAxisExtent: 200,   // กว้างสูงสุดต่อ 1 item ถ้าจอใหญ่ก็มีหลายคอลัมน์
-                  childAspectRatio: 0.75,    // อัตราส่วนความกว้าง/สูง ปรับตามรูปคุณ
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
-                ),
-                itemBuilder: (BuildContext context, int index) {
-                  return buildRecipeCard(Catalog.samples[index]);
-                },
-              )
-      ))
+      body: SafeArea(
+        child: Container(
+          child: ListView.builder(
+                  itemCount: Catalog.samples.length,
+                 itemBuilder: (BuildContext, int index){
+                    return GestureDetector(
+                      onTap: () {
+                        print('You tapped on ${Catalog.samples[index].imgTitle}');
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                              ProductDetail(catalog: Catalog.samples[index])
+                          ),
+                        );
+                      },
+                      child: buildProductCard(Catalog.samples[index]),
+                    );
+                  },
+                )
+        ))
     );
   }
-Widget buildRecipeCard(Catalog recipe){
+Widget buildProductCard(Catalog product){
   return Card(
-    clipBehavior: Clip.antiAlias,
-    child: Column(
-      children: [
-        Expanded(
-          child: Image.asset(
-            recipe.imgUrl,
-            fit: BoxFit.cover,
-            width: double.infinity,
-          ),
-        ),
-        Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: Text(recipe.imgTital),
-        ),
-      ],
+    elevation: 2.0,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(10.0),
     ),
-  );
-}
+    child: Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Column(
+        children: <Widget>[
+          Image.asset(
+            product.imgUrl,
+            width: 550,
+            height: 300,
+            fit: BoxFit.contain,
+          ),
+          const SizedBox(height: 14.0),
+          Text(product.imgTitle,
+            style: const TextStyle(
+            fontSize: 16.0,
+            fontWeight: FontWeight.w700,
+            fontFamily: 'Palatino',
+          ),
+          ),    
+        ],
+      ),
+    ),
+    );
+ }
 
 }
 
